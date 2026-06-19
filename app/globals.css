@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-gold: #C9A100;
+  --color-gold-dark: #a07d00;
+  --color-sidebar: #000000;
+  --color-bg: #F5F5F5;
+  --color-white: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-active-green: #16A34A;
+  --color-inactive-red: #DC2626;
+  --color-pending-yellow: #D97706;
+  --color-expiring-orange: #EA580C;
+  --color-new-blue: #2563EB;
+  --color-deleted-red: #DC2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #F5F5F5;
+  color: #1A1A1A;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: local('Gilroy'), local('Gilroy-Regular');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: local('Gilroy-Medium');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: local('Gilroy-Bold');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
