@@ -20,12 +20,12 @@ export default function DashboardPage() {
 
   return (
     <AppShell title="Dashboard">
-      <div className="flex gap-4 mb-6">
+      <div className="grid grid-cols-2 md:flex gap-3 md:gap-4 mb-5 md:mb-6">
         {statCards.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="flex-1 bg-white rounded-lg border border-gray-200 p-4 flex items-center gap-3">
+          <div key={label} className="bg-white rounded-lg border border-gray-200 p-3 md:p-4 flex items-center gap-2 md:gap-3">
             <Icon size={24} className={color} />
             <div>
-              <p className="text-2xl font-bold text-gray-900">{value}</p>
+              <p className="text-xl md:text-2xl font-bold text-gray-900">{value}</p>
               <p className="text-xs text-gray-500">{label}</p>
             </div>
           </div>
@@ -33,7 +33,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="bg-white rounded-lg border border-gray-200 p-5 mb-6">
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
           <FilterDropdown label="Country" value={country} options={['Nigeria', 'Ghana', 'Kenya', 'Tanzania']} onChange={setCountry} />
           <FilterDropdown label="Site" value={site} options={['Abuja Depot', 'Lagos Depot', 'Nairobi Hub']} onChange={setSite} />
           <FilterDropdown label="Asset type" value={assetType} options={['Truck', 'Trailer', 'Forklift']} onChange={setAssetType} />
@@ -76,7 +76,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="bg-white rounded-lg border border-gray-200 p-5">
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
           <FilterDropdown label="Country" value={country} options={['Nigeria', 'Ghana', 'Kenya']} onChange={setCountry} />
           <FilterDropdown label="Site" value={site} options={['All Sites']} onChange={setSite} />
           <FilterDropdown label="Asset type" value={assetType} options={['Truck', 'Trailer']} onChange={setAssetType} />

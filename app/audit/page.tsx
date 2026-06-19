@@ -33,7 +33,7 @@ export default function AuditPage() {
 
   return (
     <AppShell title="Asset audit">
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex flex-col gap-3 mb-4">
         <div className="flex gap-6 border-b border-gray-200">
           {(['validated', 'non-validated'] as Tab[]).map((t) => (
             <button
@@ -45,24 +45,24 @@ export default function AuditPage() {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <button className="flex items-center gap-1.5 px-4 py-2 bg-[#C9A100] text-white text-sm font-medium rounded hover:bg-[#a07d00]">
-            <CheckCircle size={15} /> Approve
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#C9A100] text-white text-xs font-medium rounded hover:bg-[#a07d00] whitespace-nowrap">
+            <CheckCircle size={13} /> Approve
           </button>
-          <button className="flex items-center gap-1.5 px-4 py-2 border border-gray-200 bg-white text-sm text-gray-700 rounded hover:bg-gray-50">
-            <RefreshCw size={15} /> Refresh
+          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 bg-white text-xs text-gray-700 rounded hover:bg-gray-50 whitespace-nowrap">
+            <RefreshCw size={13} /> Refresh
           </button>
-          <Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
+          <div className="ml-auto"><Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} /></div>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 mb-4 flex-wrap">
+      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
         <SearchInput placeholder="Search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
         <FilterDropdown label="Country" value={country} options={['Nigeria', 'Tanzania', 'Ghana', 'Kenya']} onChange={setCountry} />
         <FilterDropdown label="Site" value="All" options={['Abuja depot', 'Arusha TBL', 'Lagos Depot']} onChange={() => {}} />
         <FilterDropdown label="Asset type" value="All" options={['Heavy duty', 'Medium duty']} onChange={() => {}} />
-        <FilterDropdown label="Validation status" value="All" options={['Verified', 'Outstanding']} onChange={() => {}} />
-        <FilterDropdown label="Photo verification" value="All" options={['AUD', 'CHG']} onChange={() => {}} />
+        <FilterDropdown label="Validation" value="All" options={['Verified', 'Outstanding']} onChange={() => {}} />
+        <FilterDropdown label="Photo" value="All" options={['AUD', 'CHG']} onChange={() => {}} />
       </div>
 
       <div className="bg-white rounded-lg border border-gray-200 overflow-x-auto">

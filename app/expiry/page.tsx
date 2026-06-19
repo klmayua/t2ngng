@@ -30,14 +30,12 @@ export default function ExpiryPage() {
 
   return (
     <AppShell title="Asset Expiry">
-      <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <div className="flex items-center gap-2 flex-wrap">
-          <SearchInput placeholder="Search assets" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
-          <FilterDropdown label="Status" value={status} options={['Expiring soon', 'Expired', 'Valid']} onChange={setStatus} />
-          <FilterDropdown label="Country" value={country} options={['Nigeria', 'Ghana', 'Kenya', 'Tanzania', 'Zimbabwe']} onChange={setCountry} />
-          <FilterDropdown label="Asset type" value="All" options={['Heavy duty', 'Medium duty']} onChange={() => {}} />
-        </div>
-        <Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
+      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
+        <SearchInput placeholder="Search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
+        <FilterDropdown label="Status" value={status} options={['Expiring soon', 'Expired', 'Valid']} onChange={setStatus} />
+        <FilterDropdown label="Country" value={country} options={['Nigeria', 'Ghana', 'Kenya', 'Tanzania', 'Zimbabwe']} onChange={setCountry} />
+        <FilterDropdown label="Asset type" value="All" options={['Heavy duty', 'Medium duty']} onChange={() => {}} />
+        <div className="ml-auto flex-shrink-0"><Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} /></div>
       </div>
 
       <div className="bg-white rounded-lg border border-gray-200 overflow-x-auto">

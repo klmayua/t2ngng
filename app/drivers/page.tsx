@@ -33,18 +33,18 @@ export default function DriversPage() {
 
   return (
     <AppShell title="Drivers">
-      <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <div className="flex items-center gap-2 flex-wrap">
-          <SearchInput placeholder="Search for a driver" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
-          <FilterDropdown label="Operation Type" value={opType} options={['T1', 'T2']} onChange={setOpType} />
+      <div className="flex flex-col gap-2 mb-4">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <SearchInput placeholder="Search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
+          <FilterDropdown label="Op. Type" value={opType} options={['T1', 'T2']} onChange={setOpType} />
           <FilterDropdown label="Status" value={status} options={['Active', 'Inactive', 'Expiring soon']} onChange={setStatus} />
           <FilterDropdown label="Country" value={country} options={['Nigeria', 'Ghana', 'Kenya', 'Tanzania', 'Zimbabwe']} onChange={setCountry} />
         </div>
         <div className="flex items-center gap-2">
-          <button className="flex items-center gap-1.5 px-4 py-2 bg-[#C9A100] text-white text-sm font-medium rounded hover:bg-[#a07d00]">
-            <Plus size={15} /> Add Driver
+          <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#C9A100] text-white text-xs font-medium rounded hover:bg-[#a07d00] whitespace-nowrap">
+            <Plus size={13} /> Add Driver
           </button>
-          <Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
+          <div className="ml-auto"><Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} /></div>
         </div>
       </div>
 

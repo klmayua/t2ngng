@@ -51,26 +51,26 @@ export default function AssetsPage() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <div className="flex items-center gap-2 flex-wrap">
-          <SearchInput placeholder={`Search for a ${tab.toLowerCase()}`} value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
+      <div className="flex flex-col gap-2 mb-4">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <SearchInput placeholder={`Search`} value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
           <FilterDropdown label="Zone" value={zone} options={['NG01', 'NG02', 'NG03', 'KE01', 'GH01', 'TZ01']} onChange={setZone} />
           <FilterDropdown label="BU" value={bu} options={['BU NG', 'BU SE', 'BU SA']} onChange={setBu} />
           <FilterDropdown label="Country" value={country} options={['Nigeria', 'Kenya', 'Ghana', 'Tanzania', 'Mozambique']} onChange={setCountry} />
           <FilterDropdown label="ERP status" value="All" options={['Active', 'Inactive', 'Deleted', 'New']} onChange={() => {}} />
-          <FilterDropdown label="Validation status" value="All" options={['GPS Validated', 'Manually Validated', 'To be validated']} onChange={() => {}} />
+          <FilterDropdown label="Validation" value="All" options={['GPS Validated', 'Manually Validated', 'To be validated']} onChange={() => {}} />
         </div>
-        <div className="flex items-center gap-2">
-          <button className="flex items-center gap-1.5 px-4 py-2 bg-[#C9A100] text-white text-sm font-medium rounded hover:bg-[#a07d00]">
-            <Plus size={15} /> Add Asset
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#C9A100] text-white text-xs font-medium rounded hover:bg-[#a07d00] whitespace-nowrap">
+            <Plus size={13} /> Add Asset
           </button>
-          <button className="flex items-center gap-1.5 px-4 py-2 bg-red-500 text-white text-sm font-medium rounded hover:bg-red-600">
-            <Trash2 size={15} /> Delete Asset
+          <button className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500 text-white text-xs font-medium rounded hover:bg-red-600 whitespace-nowrap">
+            <Trash2 size={13} /> Delete
           </button>
-          <button className="flex items-center gap-1.5 px-4 py-2 border border-gray-200 bg-white text-sm text-gray-700 rounded hover:bg-gray-50">
-            <Download size={15} /> Export
+          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 bg-white text-xs text-gray-700 rounded hover:bg-gray-50 whitespace-nowrap">
+            <Download size={13} /> Export
           </button>
-          <Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
+          <div className="ml-auto"><Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} /></div>
         </div>
       </div>
 

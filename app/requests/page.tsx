@@ -39,7 +39,7 @@ export default function RequestsPage() {
 
   return (
     <AppShell title="Requests">
-      <div className="flex items-center gap-3 mb-5 flex-wrap">
+      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
         {tabs.map(({ key, label }) => (
           <button
             key={key}
@@ -52,17 +52,17 @@ export default function RequestsPage() {
             </span>
           </button>
         ))}
-        <div className="ml-auto flex items-center gap-2">
-          <button className="flex items-center gap-1.5 px-4 py-2 border border-gray-200 bg-white text-sm text-gray-700 rounded hover:bg-gray-50">
-            <Download size={15} /> Export
+        <div className="ml-auto flex items-center gap-2 flex-shrink-0">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 bg-white text-xs text-gray-700 rounded hover:bg-gray-50 whitespace-nowrap">
+            <Download size={13} /> Export
           </button>
           <Pagination current={page} total={total} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
         </div>
       </div>
 
-      <div className="flex items-center gap-2 mb-4 flex-wrap">
-        <SearchInput placeholder="Search for a truck" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
-        <FilterDropdown label="Request Type" value="All" options={['ADD TRUCK', 'EDIT TRUCK', 'DELETE TRUCK', 'MANUALLY VALIDATE']} onChange={() => {}} />
+      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none">
+        <SearchInput placeholder="Search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
+        <FilterDropdown label="Type" value="All" options={['ADD TRUCK', 'EDIT TRUCK', 'DELETE TRUCK', 'MANUALLY VALIDATE']} onChange={() => {}} />
         <FilterDropdown label="Status" value={status} options={['Pending with BLM', 'Pending with Finance', 'Pending with control owner', 'Approved', 'Declined by finance', 'Declined by BLM', 'Declined by control owner']} onChange={setStatus} />
       </div>
 

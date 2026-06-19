@@ -23,7 +23,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-[72px] bg-black flex flex-col items-center py-4 z-40">
+    <aside className="hidden md:flex fixed left-0 top-0 h-screen w-[72px] bg-black flex-col items-center py-4 z-40">
       <Link href="/" className="mb-6 flex flex-col items-center">
         <div className="w-9 h-9 rounded bg-[#C9A100] flex items-center justify-center">
           <Truck size={18} className="text-black" />

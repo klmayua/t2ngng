@@ -10,7 +10,7 @@ export default function Header({ title }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-[72px] right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-30">
+    <header className="fixed top-0 left-0 md:left-[72px] right-0 h-14 md:h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 z-30">
       <h1 className="text-lg font-semibold text-gray-900">{title}</h1>
       <div className="relative">
         <button

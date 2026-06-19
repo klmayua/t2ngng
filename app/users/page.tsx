@@ -46,17 +46,17 @@ export default function UsersPage() {
 
       {tab === 'users' && (
         <>
-          <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-            <div className="flex items-center gap-2">
-              <SearchInput placeholder="Search users" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
+          <div className="flex flex-col gap-2 mb-4">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+              <SearchInput placeholder="Search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} />
               <FilterDropdown label="Status" value={status} options={['Active', 'Inactive', 'Pending']} onChange={setStatus} />
               <FilterDropdown label="Role" value="All" options={['Super Admin', 'Admin', 'BLM', 'Finance', 'Control Owner', 'Viewer']} onChange={() => {}} />
             </div>
             <div className="flex items-center gap-2">
-              <button className="flex items-center gap-1.5 px-4 py-2 bg-[#C9A100] text-white text-sm font-medium rounded hover:bg-[#a07d00]">
-                <Plus size={15} /> Add User
+              <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#C9A100] text-white text-xs font-medium rounded hover:bg-[#a07d00] whitespace-nowrap">
+                <Plus size={13} /> Add User
               </button>
-              <Pagination current={page} total={filteredUsers.length} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} />
+              <div className="ml-auto"><Pagination current={page} total={filteredUsers.length} perPage={PER_PAGE} onPrev={() => setPage((p) => Math.max(1, p - 1))} onNext={() => setPage((p) => p + 1)} /></div>
             </div>
           </div>
           <div className="bg-white rounded-lg border border-gray-200 overflow-x-auto">

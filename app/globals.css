@@ -55,3 +55,13 @@ body {
 ::-webkit-scrollbar-track { background: #f1f1f1; }
 ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Hide scrollbar utility (for horizontal scroll containers) */
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Prevent text size bump on mobile */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Touch-friendly tap targets */
+button, a { -webkit-tap-highlight-color: transparent; }
